@@ -70,7 +70,7 @@ header>*{position:relative}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:46px;height:46px;border-radius:50%;background:#fff;flex:0 0 auto;object-fit:cover}
 .brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px;line-height:1.25}
-.brand p{margin:2px 0 0;font-size:11.5px;opacity:.86;line-height:1.35}
+.brand p{margin:2px 0 0;font-size:13px;opacity:.86;line-height:1.35}
 .search{margin-top:12px;position:relative}
 .search input{
   width:100%;padding:11px 38px 11px 14px;border-radius:11px;border:0;
@@ -94,7 +94,7 @@ nav::-webkit-scrollbar{display:none}
 .tabs{display:flex;gap:6px;padding:9px 12px;min-width:max-content}
 .tab{
   border:1px solid var(--line);background:transparent;color:var(--muted);
-  padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:600;
+  padding:0 14px;min-height:44px;border-radius:999px;font-size:14px;font-weight:600;
   font-family:inherit;white-space:nowrap;cursor:pointer
 }
 .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
@@ -133,7 +133,7 @@ b,strong{font-weight:700}
 
 /* ---------- now banner ---------- */
 .now{background:var(--nowbg);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
-.now .d{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;opacity:.85}
+.now .d{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;opacity:.85}
 .now h2{margin:5px 0 4px;font-size:21px;color:#fff;line-height:1.25}
 .now .r{margin:0;font-size:14.5px;opacity:.94}
 .now .next{
@@ -160,7 +160,7 @@ b,strong{font-weight:700}
 table{border-collapse:collapse;width:100%;min-width:430px;font-size:13.5px}
 th{
   background:var(--green);color:#fff;text-align:left;padding:9px 10px;
-  font-weight:600;font-size:12.5px;white-space:nowrap
+  font-weight:600;font-size:13px;white-space:nowrap
 }
 th:first-child{border-radius:9px 0 0 0}
 th:last-child{border-radius:0 9px 0 0}
@@ -184,7 +184,7 @@ tr.hi td{background:var(--red-l);font-weight:600}
 .sp .body p:last-child{margin-bottom:0}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
 .pill{
-  font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;
+  font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;
   background:var(--green-l);color:var(--green-d);white-space:nowrap
 }
 .pill.o{background:var(--orange-l);color:var(--orange)}
@@ -194,7 +194,7 @@ tr.hi td{background:var(--red-l);font-weight:600}
 .card h2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .spk{
   flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--green-d);
-  width:34px;height:34px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;
+  width:44px;height:44px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:inherit
 }
 .spk:hover{border-color:var(--green)}
@@ -202,7 +202,7 @@ tr.hi td{background:var(--red-l);font-weight:600}
 .spk.sm{width:29px;height:29px;font-size:13px}
 .spk.lbl{
   display:flex;width:fit-content;height:auto;border-radius:999px;padding:5px 11px;gap:5px;
-  font-size:12px;font-weight:600;margin-top:10px
+  font-size:13px;font-weight:600;margin-top:10px
 }
 .spk.lbl::after{content:"Dinle"}
 .spk.lbl.on::after{content:"Durdur"}
@@ -213,17 +213,18 @@ tr.hi td{background:var(--red-l);font-weight:600}
 /* ---------- fotoğraflar ---------- */
 figure.sv{margin:0 0 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden}
 figure.sv svg{width:100%;height:auto;display:block;padding:8px 6px 2px;box-sizing:border-box}
-figure.sv figcaption{padding:9px 12px;font-size:12.5px;line-height:1.45;color:var(--muted);border-top:1px solid var(--line)}
+figure.sv figcaption{padding:9px 12px;font-size:13px;line-height:1.45;color:var(--muted);border-top:1px solid var(--line)}
 figure.ph{margin:0 0 13px;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--green-l)}
 figure.ph img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--green-l)}
+.ph.w img{aspect-ratio:1000/655}
 figure.ph figcaption{
-  padding:9px 12px;font-size:12.5px;line-height:1.45;color:var(--muted);
+  padding:9px 12px;font-size:13px;line-height:1.45;color:var(--muted);
   background:var(--card);border-top:1px solid var(--line)
 }
 .hero{margin:0 0 12px;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);position:relative}
 .hero img{width:100%;height:auto;display:block;aspect-ratio:1600/513;object-fit:contain;border-radius:var(--r);box-shadow:var(--shadow)}
 .hero{box-shadow:none;overflow:visible}
-.hero .cap{position:static!important;background:none!important;color:var(--muted)!important;padding:7px 3px 0!important;font-size:12.5px!important;font-weight:500!important}
+.hero .cap{position:static!important;background:none!important;color:var(--muted)!important;padding:7px 3px 0!important;font-size:13px!important;font-weight:500!important}
 .hero .cap{
   position:absolute;left:0;right:0;bottom:0;padding:26px 15px 13px;color:#fff;
   background:linear-gradient(transparent,rgba(8,26,15,.82));font-size:13.5px;font-weight:600
@@ -233,7 +234,7 @@ figure.ph figcaption{
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:9px}
 .vcell{background:var(--green-l);border-radius:12px;padding:10px 8px 8px;text-align:center}
 .vcell .box{width:100%;aspect-ratio:1;max-width:62px;margin:0 auto}
-.vcell .nm{font-size:11.5px;font-weight:600;color:var(--green-d);margin-top:5px;line-height:1.25}
+.vcell .nm{font-size:13px;font-weight:600;color:var(--green-d);margin-top:5px;line-height:1.25}
 .sp>summary .vt{width:26px;height:26px;flex:0 0 auto;margin-right:2px}
 .sp>summary .sw{display:flex;align-items:center;gap:9px;min-width:0}
 
@@ -263,7 +264,7 @@ figure.ph figcaption{
   display:flex;align-items:center;justify-content:center;flex:0 0 auto
 }
 .anim .actl button:disabled{opacity:.35;cursor:default}
-.anim .actl .pl{background:var(--green);border-color:var(--green);color:#fff;width:auto;padding:0 13px;gap:6px;font-weight:700;font-size:12.5px}
+.anim .actl .pl{background:var(--green);border-color:var(--green);color:#fff;width:auto;padding:0 13px;gap:6px;font-weight:700;font-size:13px}
 .anim .dots{display:flex;gap:5px;flex:1;justify-content:center}
 .anim .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;transition:background .3s,transform .3s}
 .anim .dots i.on{background:var(--green);transform:scale(1.25)}
@@ -289,14 +290,14 @@ figure.ph figcaption{
 .dprog i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s}
 .slide{min-height:200px}
 .slide .sec{
-  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1px;
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:1px;
   color:var(--green-d);background:var(--green-l);padding:4px 10px;border-radius:999px;margin-bottom:9px
 }
 .slide h3.st{margin:0 0 11px;font-size:19px;color:var(--ink);line-height:1.3}
 .jump{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .jump button{
   border:1px solid var(--line);background:transparent;color:var(--muted);
-  min-width:30px;padding:4px 7px;border-radius:8px;font-size:11.5px;
+  min-width:30px;padding:4px 7px;border-radius:8px;font-size:13px;
   font-family:inherit;cursor:pointer
 }
 .jump button[aria-current="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
@@ -310,25 +311,25 @@ figure.ph figcaption{
 .sz[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
 .ci{background:var(--green-l);border-radius:11px;padding:12px 11px}
-.ci .t{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.ci .t{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .ci .v{font-size:21px;font-weight:700;color:var(--green-d);line-height:1.2;margin:3px 0 2px}
-.ci .d{font-size:11.5px;color:var(--muted);line-height:1.35}
+.ci .d{font-size:13px;color:var(--muted);line-height:1.35}
 .kro{width:100%;height:auto;display:block;border-radius:11px;background:var(--green-l)}
 .leg{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-.lg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);
   border:1px solid var(--line);border-radius:999px;padding:4px 9px}
 .lg i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
 .soil{border-radius:11px;overflow:hidden;margin:4px 0 12px}
 .sb{display:flex;justify-content:space-between;align-items:center;gap:8px;
   padding:11px 12px;font-size:13px;color:#fff;font-weight:600}
-.sb .dp{font-size:11.5px;opacity:.85;font-weight:400;white-space:nowrap}
+.sb .dp{font-size:13px;opacity:.85;font-weight:400;white-space:nowrap}
 
 /* ---------- simülatör ---------- */
 .simhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
 .simhead b{font-size:17px;color:var(--green-d)}
 input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 14px}
 .trk{display:grid;grid-template-columns:76px 1fr 54px;gap:7px;align-items:center;margin-bottom:7px}
-.trk .nm{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk .nm{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar2{position:relative;height:17px;border-radius:5px;background:var(--bg);
   border:1px solid var(--line);overflow:hidden}
 .bar2 span{position:absolute;top:0;bottom:0}
@@ -337,7 +338,7 @@ input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 14px}
 .bar2 .es{background:var(--orange);opacity:.55}
 .bar2 .gr{background:var(--green);opacity:.5}
 .bar2 .hv{background:var(--green-d)}
-.rk{font-size:10.5px;font-weight:700;text-align:center;padding:3px 0;border-radius:999px}
+.rk{font-size:13px;font-weight:700;text-align:center;padding:3px 0;border-radius:999px}
 .rk.d{background:var(--green-l);color:var(--green-d)}
 .rk.o{background:var(--orange-l);color:var(--orange)}
 .rk.y{background:var(--red-l);color:var(--red)}
@@ -345,7 +346,7 @@ input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 14px}
 .axis .tk{position:absolute;top:0;width:1px;height:6px;background:var(--line)}
 .axis .tk.f{height:26px;background:rgba(179,38,30,.45)}
 .axis .tk.f2{height:38px}
-.axis .tl{position:absolute;top:8px;font-size:9.5px;color:var(--muted);
+.axis .tl{position:absolute;top:8px;font-size:13px;color:var(--muted);
   transform:translateX(-50%);white-space:nowrap}
 .axis .tl.f{top:26px;color:var(--red);font-weight:700}
 .axis .tl.f2{top:40px}
@@ -368,9 +369,9 @@ input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 14px}
 .ni:last-child{border-bottom:0}
 .ni .bd{flex:1;min-width:0}
 .ni .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px}
-.ni .ct{font-size:10.5px;font-weight:700;background:var(--green-l);color:var(--green-d);
+.ni .ct{font-size:13px;font-weight:700;background:var(--green-l);color:var(--green-d);
   padding:3px 8px;border-radius:999px}
-.ni .dt{font-size:11.5px;color:var(--muted)}
+.ni .dt{font-size:13px;color:var(--muted)}
 .ni p{margin:0;font-size:14.5px;word-break:break-word}
 .ni .del{border:0;background:transparent;color:var(--muted);font-size:17px;
   cursor:pointer;padding:2px 5px;flex:0 0 auto;font-family:inherit}
@@ -391,13 +392,13 @@ input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
 .chip{
   border:1px solid var(--line);background:transparent;color:var(--muted);
-  padding:6px 11px;border-radius:999px;font-size:12.5px;font-family:inherit;cursor:pointer;text-align:left
+  padding:6px 11px;border-radius:999px;font-size:13px;font-family:inherit;cursor:pointer;text-align:left
 }
 .chip:hover{border-color:var(--green);color:var(--green-d)}
 .ans{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:11px;background:var(--bg)}
 .ans.top{border-color:var(--green);border-width:2px}
 .ans h4{margin:0 0 4px;font-size:15px;color:var(--green-d)}
-.ans .src{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.ans .src{font-size:13px;color:var(--muted);margin-bottom:9px}
 .ans p{margin:0 0 10px;font-size:14.5px}
 .ans p:last-child{margin-bottom:0}
 .ans ul.b{font-size:14.5px}
@@ -405,8 +406,8 @@ input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
 .stat{background:var(--green-l);border-radius:11px;padding:11px 10px;text-align:center}
 .stat b{display:block;font-size:19px;color:var(--green-d);line-height:1.2}
-.stat span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
-footer{padding:20px 16px calc(28px + var(--safe-b));text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.stat span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+footer{padding:20px 16px calc(28px + var(--safe-b));text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
 .empty{text-align:center;color:var(--muted);padding:34px 16px;font-size:14.5px}
 .bar{
   position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:60;
@@ -426,6 +427,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
   .brand h1{font-size:18px}
   .card{padding:18px}
 }
+.sz{min-height:44px;min-width:44px}
 </style>
 </head>
 <body>
@@ -541,7 +543,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
       <table><thead><tr><th>Tür</th><th>Mesafe</th><th>Payı</th><th>Dikilecek</th><th>Fide / tohum</th></tr></thead>
       <tbody id="cSpec"></tbody></table>
     </div>
-    <p class="lead" id="cSpecNote" style="font-size:12.5px"></p>
+    <p class="lead" id="cSpecNote" style="font-size:13px"></p>
     <div class="note tip"><b>Bir türe daha fazla yer vermek istersen</b> diğerlerinin işaretini kaldır, kalan alanı aralarında böler. Tek tür seçersen tüm alanı o kaplar.</div>
     <div class="note info"><b>Mısır ve ayçiçeği</b> tarlaya doğrudan ekilir; hesaplayıcı bunlar için fide değil <b>tohum</b> (her çukura 2) gösterir. Mısırı tek sıra ekmeyin: en az 4 sıralı blok gerekir.</div>
   </div>
@@ -559,7 +561,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
       <span class="lg"><i style="background:#9acd32"></i>Marul</span>
     </div>
     <div class="note info"><b>Yerleşim mantığı:</b> boylu türler (mısır, ayçiçeği) kuzeyde — komşusunu gölgelemesin. Marul en önde, güneyde: Haziran sıcağında öğleden sonra domates ve mısırın gölgesinden yararlanır. Domates ve salatalık destek ister; yürüme yolunu onlara göre planla.</div>
-    <p class="lead" style="font-size:12.5px">Krokideki nokta sayıları temsilidir. Dikilen alanın yanında her zaman yürüme payı ve malç için boşluk bırakılır.</p>
+    <p class="lead" style="font-size:13px">Krokideki nokta sayıları temsilidir. Dikilen alanın yanında her zaman yürüme payı ve malç için boşluk bırakılır.</p>
   </div>
 
   <div class="card">
@@ -632,8 +634,10 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
     <p>5 Mayıs ayçiçeği, 10 Mayıs mısır ekilir. <b>15 Mayıs</b>'ta domates, biber, salatalık ve girit kabak tarlaya geçer. 25 Mayıs'ta mısır ikinci kademe.</p>
     <h3>Haziran–Ağustos — büyüme ve ana hasat</h3>
     <p>Marul hasadı Haziran ortasında biter. Salatalık ve kabak Haziran sonunda, domates Temmuz ortasında, biber Ağustos başında, mısır Ağustos'ta hasada gelir. Sıcak, sulama ve zararlı baskısı bu dönemin ana konusudur.</p>
+    <figure class="ph w"><img src="img-bahar-hasat-yaz.jpg" alt="Yaz hasadı sepeti" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Yaz hasadı: domates, biber, salatalık, kabak ve mısır.</figcaption></figure>
     <h3>Eylül–Kasım — son hasat</h3>
     <p>Ayçiçeği Eylül ortasında hasada girer. Domates, biber ve kabak ilk dona (Kasım'ın ilk yarısı) kadar sürer. Kalıntılar parselden çıkarılır; güz üretimi için toprak hazırlanır.</p>
+    <figure class="ph w"><img src="img-bahar-ay-cicegi-hasat.jpg" alt="Hasat zamanı ayçiçeği tablası" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Ayçiçeği tablası: arkası sararıp taneler koyulaşınca hasat edilir.</figcaption></figure>
   </div>
 </section>
 
@@ -659,6 +663,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
 
   <div class="card">
     <h2>Sera sıcaklığı ve sisleme</h2>
+    <figure class="ph w"><img src="img-bahar-sera.jpg" alt="Seradaki fide tablaları" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Sera: tablalarda viyollerde biber ve marul fideleri; sabah elle sislemeyle nemlendirilir.</figcaption></figure>
     <div class="note info"><b>Hedef 18–22 °C.</b> Çimlenme döneminde 20–24 °C ideal; sera soğuksa süreler uzar, çok sıcaksa fide boyanır (uzar, zayıflar).</div>
     <ul class="b">
       <li>Sulama <b>elle sisleme</b> ile, sabah erken saatte, harç yüzeyi kurudukça yapılır.</li>
@@ -671,6 +676,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
 
   <div class="card">
     <h2>Şaşırtma</h2>
+    <figure class="ph w"><img src="img-bahar-sasirtma.jpg" alt="Domates fidesinin şaşırtılması" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Şaşırtma: fide kök yumağıyla birlikte kaşıkla kaldırılır, yaprağından değil köküne yakın yerden tutulur ve 48'likteki hazır deliğe yerleştirilir.</figcaption></figure>
     <div data-anim="fide"></div>
     <p><b>Marul, domates ve biber</b> 48'lik viyole aktarılır. Zamanlama: <b>ilk gerçek yaprak belirdiğinde</b> — marulda 12–14., domateste 14–18., biberde 20–25. gün. Kotiledon dönemi çok erken, üçüncü yaprak dönemi çok geçtir.</p>
     <p>Fide kök yumağı bozulmadan çıkarılır, gövdesinden değil yaprağından tutulur. Yeni gözde kök boğazına kadar oturtulur (domateste daha derin, ilk yaprağa kadar), harç hafifçe bastırılır ve hemen can suyu verilir. Şaşırtma sonrası 2 gün gölgede tutulur.</p>
@@ -680,6 +686,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
 
   <div class="card">
     <h2>Sertleştirme (kondisyonlama)</h2>
+    <figure class="ph w"><img src="img-bahar-sertlestirme.jpg" alt="Açık havada sertleştirilen fideler" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Sertleştirme: fideler tarlaya çıkmadan önce 7–10 gün boyunca gün gün daha uzun süre açık havada bekletilir.</figcaption></figure>
     <p>Tarlaya dikimden <b>5–7 gün önce</b> başlanır. Sulama sıklığı yarıya indirilir, gölge filesi kaldırılır, fideler kademeli olarak tam güneşe, rüzgâra ve gece serinliğine alıştırılır.</p>
     <div class="tw">
       <table>
@@ -707,6 +714,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
       <b>Münavebe kontrolü:</b> aynı familya aynı parselde üst üste ekilmez. Domates ve biber aynı familyadır (patlıcangiller); salatalık ve kabak da aynı (kabakgiller). Bir önceki yıl domates ekilen parsele biber de dikilmez.
     </div>
     <p>Dikimden bir gün önce parsel tava sulaması yapılır. Islak değil, tavında toprağa dikim yapılır.</p>
+    <figure class="ph w"><img src="img-bahar-tarla-hazirlik.jpg" alt="Dikime hazır yükseltilmiş yatak" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Dikime hazır yatak: toprak tava, yüzey tırmıkla düzgün, damla hatları döşenmiş.</figcaption></figure>
   </div>
 
   <div class="card">
@@ -715,7 +723,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
     <p>Marul 1 Nisan'dan itibaren; domates, biber, salatalık ve girit kabak <b>15 Mayıs</b>'ta dikilir. Dikim akşamüstü 16:00'dan sonra veya bulutlu bir günde yapılır; öğlen dikilen fide aynı gün solar.</p>
     <div class="note warn"><b>Geç don uyarısı varsa</b> dikimi ertelemek yerine, dikilmiş fidenin gece hafif örtüyle (agryl) kapatılması yeterlidir. Örtü sabah açılır.</div>
     <h3>Dikim derinliği türe göre değişir</h3>
-    <figure class="sv"><svg viewBox="0 0 380 210" role="img" aria-label="Dikim derinliği şeması"><title>Dikim derinliği şeması</title><rect x="19" y="110" width="76" height="60" fill="#B08A5A"/><rect x="45" y="124" width="24" height="26" rx="4" fill="#633806"/><line x1="57" y1="124" x2="57" y2="70" stroke="#3f7f50" stroke-width="3"/><ellipse cx="45" cy="70" rx="12" ry="6" fill="#97C459"/><ellipse cx="69" cy="64" rx="12" ry="6" fill="#97C459"/><text x="57" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Domates</text><text x="57" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">İlk yaprağa kadar</text><rect x="108" y="110" width="76" height="60" fill="#B08A5A"/><rect x="134" y="110" width="24" height="26" rx="4" fill="#633806"/><line x1="146" y1="110" x2="146" y2="70" stroke="#3f7f50" stroke-width="3"/><ellipse cx="134" cy="70" rx="12" ry="6" fill="#97C459"/><ellipse cx="158" cy="64" rx="12" ry="6" fill="#97C459"/><text x="146" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Biber</text><text x="146" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">Toprak hizası</text><rect x="197" y="110" width="76" height="60" fill="#B08A5A"/><rect x="223" y="110" width="24" height="26" rx="4" fill="#633806"/><line x1="235" y1="110" x2="235" y2="70" stroke="#3f7f50" stroke-width="3"/><ellipse cx="223" cy="70" rx="12" ry="6" fill="#97C459"/><ellipse cx="247" cy="64" rx="12" ry="6" fill="#97C459"/><text x="235" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Salatalık, kabak</text><text x="235" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">Toprak hizası</text><rect x="286" y="110" width="76" height="60" fill="#B08A5A"/><rect x="312" y="104" width="24" height="26" rx="4" fill="#633806"/><line x1="324" y1="104" x2="324" y2="88" stroke="#3f7f50" stroke-width="3"/><ellipse cx="310" cy="100" rx="13" ry="6" fill="#97C459"/><ellipse cx="338" cy="100" rx="13" ry="6" fill="#97C459"/><ellipse cx="324" cy="94" rx="12" ry="6" fill="#aedc6b"/><text x="324" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Marul</text><text x="324" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">Taç açıkta</text><line x1="14" y1="110" x2="366" y2="110" stroke="#854F0B" stroke-width="1.2"/></svg></figure>
+    <figure class="sv"><svg viewBox="0 0 380 210" role="img" aria-label="Dikim derinliği şeması"><title>Dikim derinliği şeması</title><rect x="19" y="110" width="76" height="60" fill="#B08A5A"/><rect x="45" y="124" width="24" height="26" rx="4" fill="#633806"/><line x1="57" y1="124" x2="57" y2="70" stroke="#3f7f50" stroke-width="3"/><ellipse cx="45" cy="70" rx="12" ry="6" fill="#97C459"/><ellipse cx="69" cy="64" rx="12" ry="6" fill="#97C459"/><text x="57" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Domates</text><text x="57" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">İlk yaprağa kadar</text><rect x="108" y="110" width="76" height="60" fill="#B08A5A"/><rect x="134" y="110" width="24" height="26" rx="4" fill="#633806"/><line x1="146" y1="110" x2="146" y2="70" stroke="#3f7f50" stroke-width="3"/><ellipse cx="134" cy="70" rx="12" ry="6" fill="#97C459"/><ellipse cx="158" cy="64" rx="12" ry="6" fill="#97C459"/><text x="146" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Biber</text><text x="146" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">Toprak hizası</text><rect x="197" y="110" width="76" height="60" fill="#B08A5A"/><rect x="223" y="110" width="24" height="26" rx="4" fill="#633806"/><line x1="235" y1="110" x2="235" y2="70" stroke="#3f7f50" stroke-width="3"/><ellipse cx="223" cy="70" rx="12" ry="6" fill="#97C459"/><ellipse cx="247" cy="64" rx="12" ry="6" fill="#97C459"/><text x="235" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Salatalık, kabak</text><text x="235" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">Toprak hizası</text><rect x="286" y="110" width="76" height="60" fill="#B08A5A"/><rect x="312" y="104" width="24" height="26" rx="4" fill="#633806"/><line x1="324" y1="104" x2="324" y2="88" stroke="#3f7f50" stroke-width="3"/><ellipse cx="310" cy="100" rx="13" ry="6" fill="#97C459"/><ellipse cx="338" cy="100" rx="13" ry="6" fill="#97C459"/><ellipse cx="324" cy="94" rx="12" ry="6" fill="#aedc6b"/><text x="324" y="30" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="600" dominant-baseline="central">Marul</text><text x="324" y="188" font-size="10" fill="var(--muted)" text-anchor="middle" font-weight="400" dominant-baseline="central">Taç açıkta</text><line x1="14" y1="110" x2="366" y2="110" stroke="#854F0B" stroke-width="1.2"/></svg></figure><figure class="ph w"><img src="img-bahar-dikim-derinlik.jpg" alt="Domates fidesinin dikimi" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Domates fidesi: kök yumağı bozulmadan çukura konur, gövde ilk yaprağa kadar gömülür.</figcaption></figure>
     <div class="tw">
       <table>
         <thead><tr><th>Tür</th><th>Derinlik kuralı</th></tr></thead>
@@ -759,6 +767,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
       <li>Malç: toprak ısındıktan sonra, dikimden 1–2 hafta sonra 5–8 cm saman</li>
       <li>Üst gübre: dikimden 20–25 gün sonra bitki başına bir avuç olgun kompost veya ısırgan fermentesi (1:10)</li>
     </ul>
+    <figure class="ph w"><img src="img-bahar-koltuk.jpg" alt="Domateste koltuk sürgünü alma" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Koltuk sürgünü elle ve küçükken alınır; gövde kazığa iple bağlanır.</figcaption></figure><figure class="ph w"><img src="img-bahar-malc.jpg" alt="Saman malçlı domates fideleri" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Dikimden 1–2 hafta sonra 5–8 cm saman malç: fide dipleri açık, damla hattı malçın altında.</figcaption></figure>
     <div class="note warn"><b>Azotlu ticari gübreden kaçının.</b> Fazla azot yaprak yapar, meyve vermez ve bitkiyi zararlıya açık bırakır.</div>
   </div>
 
@@ -766,6 +775,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
     <h2>Geç don koruması</h2>
     <p>Dikimden sonra, özellikle Mayıs içinde nadiren de olsa soğuk bir gece gelebilir. Hava tahmini 3 °C altına inen geceler için örtü hazır bulundurulur.</p>
     <div data-anim="don"></div>
+    <figure class="ph w"><img src="img-bahar-gec-don.jpg" alt="Agryl örtülü alçak tünel" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Alçak tünel: tel kemerler üzerine agryl; akşam kapatılır, sabah güneş vurmadan açılır.</figcaption></figure>
     <ul class="b">
       <li>17–19 g/m² ağırlığında agryl (dokusuz örtü) ya da alçak tünel örtüsü hazır bulundurulur</li>
       <li>Örtü sürekli kapalı tutulmaz — akşam kapatılır, sabah güneş vurmadan önce açılır. Sürekli kapalı örtü altında nem birikir ve mantar hastalığı çıkar.</li>
@@ -782,6 +792,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
       <li><b>Hasat:</b> salatalık ve kabak sık toplanır (2 günde bir); sık toplamak yeni meyve getirir.</li>
       <li><b>Kontrol:</b> haftada bir yaprak altı: yaprak biti, kırmızı örümcek, beyaz sinek, külleme lekesi. Sorun yoksa uygulama yok.</li>
     </ul>
+    <figure class="ph w"><img src="img-bahar-golge-filesi.jpg" alt="Gölge filesi altında marul ve biber" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Gölge filesi: öğle sıcağında marul ve biberin üzerine gerilir; yaprak yanığını azaltır.</figcaption></figure>
     <div class="note tip"><b>Haziran'da</b> domates ve mısıra 15 günde bir ısırgan fermentesi (1:10 sulama suyuna) verilebilir. Domates çiçeklenmesinden sonra aşırı azot verilmez.</div>
   </div>
 
@@ -810,45 +821,45 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
     <p class="lead">Sıklık değerleri 10 m² parsel için yaklaşık adetlerdir; yol ve bakım boşluğu hariçtir. Ürün sayısı tür karışımına göre azalır.</p>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="marul"></span>Marul</span></summary><div class="body">
       <div class="meta"><span class="pill">25×25 cm</span><span class="pill r">−3 °C</span><span class="pill">Mayıs–Haziran</span></div>
-      <p><b>Aralık</b> 25×25 cm (~160 bitki/10 m²). <b>Sulama</b> sık ve hafif; toprağı hiç kurutmayın.</p>
+<figure class="ph w"><img src="img-bahar-tur-marul.jpg" alt="Marul hasadı" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Marul: baş sıkılaşınca sabah, dipten kesilir.</figcaption></figure>      <p><b>Aralık</b> 25×25 cm (~160 bitki/10 m²). <b>Sulama</b> sık ve hafif; toprağı hiç kurutmayın.</p>
       <p><b>Hasat</b> dikimden 35–45 gün sonra, baş sıkılaşınca, sabah, dipten.</p>
       <p><b>Dikkat:</b> 25 °C üstü çiçeğe kalkar; 2 haftada bir seri dikin, Haziran'da gölgeleyin. Zararlı: yaprak biti, salyangoz — tuzak ve elle toplama.</p>
     </div></details>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="domates"></span>Domates</span></summary><div class="body">
       <div class="meta"><span class="pill">50×80 cm</span><span class="pill r">0 °C</span><span class="pill">Temmuz–Ekim</span></div>
-      <p><b>Aralık</b> 50×80 cm (~25 bitki/10 m²). <b>Sulama</b> düzenli ve derin; düzensizlik çiçek ucu çürüklüğü yapar.</p>
+<figure class="ph w"><img src="img-bahar-tur-domates.jpg" alt="Kazığa bağlı domates" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Domates: kazığa bağlı, koltukları alınmış bitkide salkım olgunlaşıyor.</figcaption></figure>      <p><b>Aralık</b> 50×80 cm (~25 bitki/10 m²). <b>Sulama</b> düzenli ve derin; düzensizlik çiçek ucu çürüklüğü yapar.</p>
       <p><b>Bakım</b> koltuk sürgünü alın, desteğe bağlayın, alt yaprakları temizleyin. Gövde ilk yaprağa kadar gömülür.</p>
       <p><b>Zararlı:</b> domates güvesi — Haziran'dan feromon tuzağı, galerili yaprakları toplayın. Mildiyö için yapraklar ıslanmasın.</p>
       <div class="note tip"><b>Çiçek ucu çürüklüğü:</b> 4–5 L suya 1 L süt, bitki başına 200 ml, kök çevresine, 3 kez. Ayrıntı Soru-Cevap → Doğal ilaç.</div>
     </div></details>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="biber"></span>Biber</span></summary><div class="body">
       <div class="meta"><span class="pill">40×60 cm</span><span class="pill r">+2 °C</span><span class="pill">Ağustos–Ekim</span></div>
-      <p><b>Aralık</b> 40×60 cm (~40 bitki/10 m²). <b>Sulama</b> orta ve düzenli; aşırı sudan kök boğazı çürür.</p>
+<figure class="ph w"><img src="img-bahar-tur-biber.jpg" alt="Biber bitkisi" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Biber: kazıkla desteklenmiş bitkide yeşil ve kırmızı meyve bir arada.</figcaption></figure>      <p><b>Aralık</b> 40×60 cm (~40 bitki/10 m²). <b>Sulama</b> orta ve düzenli; aşırı sudan kök boğazı çürür.</p>
       <p><b>Bakım</b> ilk çiçek tomurcuğunu alın, kazıkla destekleyin. Sık toplamak verimi artırır.</p>
       <p><b>Zararlı:</b> yaprak biti, kırmızı örümcek — sabunlu su ve hava akışı. 33 °C üstünde çiçek dökümü olur.</p>
     </div></details>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="salatalik"></span>Salatalık</span></summary><div class="body">
       <div class="meta"><span class="pill">50×100 cm</span><span class="pill r">+2 °C</span><span class="pill">Haziran sonu–Eylül</span></div>
-      <p><b>Aralık</b> 50 cm bitki arası, 100 cm sıra arası (~20 bitki/10 m²); dikey ağ önerilir.</p>
+<figure class="ph w"><img src="img-bahar-tur-salatalik.jpg" alt="Dikey ağda salatalık" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Salatalık: dikey ağa yönlendirilmiş bitki; meyveler aşağı sarkar.</figcaption></figure>      <p><b>Aralık</b> 50 cm bitki arası, 100 cm sıra arası (~20 bitki/10 m²); dikey ağ önerilir.</p>
       <p><b>Sulama</b> sık ve düzenli; düzensizlik acılık yapar. <b>Bakım</b> ilk 40–50 cm'deki yan sürgün ve çiçekleri alın.</p>
       <p><b>Hasat</b> 2 günde bir. <b>Zararlı:</b> külleme — sabah sulaması, hava akışı, süt ya da karbonat çözeltisi.</p>
     </div></details>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="kabak"></span>Girit kabak</span></summary><div class="body">
       <div class="meta"><span class="pill">80×120 cm</span><span class="pill r">0 °C</span><span class="pill">Haziran sonu–Ekim</span></div>
-      <p><b>Aralık</b> 80×120 cm (~10 bitki/10 m²). <b>Sulama</b> derin ve haftada 2–3 kez; yaprağa su gelmesin.</p>
+<figure class="ph w"><img src="img-bahar-tur-kabak.jpg" alt="Girit kabak bitkisi" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Girit kabak: geniş yayılan yapraklar; çiçek ve meyve bitkinin dibinde.</figcaption></figure><figure class="ph w"><img src="img-bahar-tozlastirma.jpg" alt="Kabakta elle tozlaştırma" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Elle tozlaştırma: sabah erkenden erkek çiçeğin polenli kısmı dişi çiçeğin ortasına sürülür.</figcaption></figure>      <p><b>Aralık</b> 80×120 cm (~10 bitki/10 m²). <b>Sulama</b> derin ve haftada 2–3 kez; yaprağa su gelmesin.</p>
       <p><b>Bakım</b> meyve tutmuyorsa sabah erkenden erkek çiçeği dişi çiçeğe sürün. <b>Hasat</b> 15–20 cm'de, sık sık.</p>
       <p><b>Zararlı:</b> külleme, yaprak biti (virüs taşır). Virüslü bitkiyi sökün, parselden uzaklaştırın.</p>
     </div></details>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="misir"></span>Mısır</span></summary><div class="body">
       <div class="meta"><span class="pill">25×70 cm</span><span class="pill r">−1 °C</span><span class="pill">Ağustos</span></div>
-      <p><b>Aralık</b> 25×70 cm, 4 sıralı blok (~55 bitki/10 m²). <b>Ekim derinliği</b> 4–5 cm; toprak 12 °C üstüne çıkınca.</p>
+<figure class="ph w"><img src="img-bahar-tur-misir.jpg" alt="Blok ekilmiş mısır" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Mısır: blok halinde ekim; koçanlarda püsküller oluşmuş.</figcaption></figure>      <p><b>Aralık</b> 25×70 cm, 4 sıralı blok (~55 bitki/10 m²). <b>Ekim derinliği</b> 4–5 cm; toprak 12 °C üstüne çıkınca.</p>
       <p><b>Bakım</b> diz boyunda toprak boğazlayın. Rüzgârla döllendiği için tek sıra ekmeyin. <b>Konum</b> parselin kuzeyi.</p>
       <p><b>Hasat</b> Ağustos; püskül kahverengileşince, tane süt verirken.</p>
       <p><b>Zararlı:</b> mısır kurdu — feromon tuzağı, Bt. Çıkışta kuşlara karşı file.</p>
     </div></details>
 <details class="sp"><summary><span class="sw"><span class="vt" data-veg="aycicegi"></span>Ayçiçeği</span></summary><div class="body">
       <div class="meta"><span class="pill">30×70 cm</span><span class="pill r">−3 °C</span><span class="pill">Eylül–Ekim</span></div>
-      <p><b>Aralık</b> 30×70 cm (~45 bitki/10 m²); süs ya da tohum için 45 cm aralık da olur. <b>Ekim</b> 3–5 cm; çıkıştan sonra tek bitkiye seyreltin.</p>
+<figure class="ph w"><img src="img-bahar-tur-aycicegi.jpg" alt="Çiçek açmış ayçiçekleri" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Ayçiçeği: sıra boyunca çiçek açmış bitkiler; arılar çiçeğe geliyor.</figcaption></figure>      <p><b>Aralık</b> 30×70 cm (~45 bitki/10 m²); süs ya da tohum için 45 cm aralık da olur. <b>Ekim</b> 3–5 cm; çıkıştan sonra tek bitkiye seyreltin.</p>
       <p><b>Bakım</b> tabla ağırlaşınca destek verin; kuşlara karşı file. Kökü derin olduğu için su stresine dayanıklıdır.</p>
       <p><b>Hasat</b> Eylül–Ekim; tabla arkası sararıp kuruyunca. <b>Konum</b> mısır gibi kuzeyde.</p>
     </div></details>
@@ -877,6 +888,8 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
         </tbody>
       </table>
     </div>
+    <h3>Sahada nasıl görünür?</h3>
+    <figure class="ph w"><img src="img-bahar-yaprak-biti.jpg" alt="Biberde yaprak biti" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Yaprak biti: kıvrılan genç yaprakların altında koloni; uğur böceği doğal düşmanıdır.</figcaption></figure><figure class="ph w"><img src="img-bahar-kulleme.jpg" alt="Kabak yaprağında külleme" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Külleme: yaprak üstünde beyaz, un gibi tabaka (kabak).</figcaption></figure><figure class="ph w"><img src="img-bahar-cicek-ucu-curuklugu.jpg" alt="Domateste çiçek ucu çürüklüğü" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Çiçek ucu çürüklüğü: meyve ucunda koyu, batık leke.</figcaption></figure><figure class="ph w"><img src="img-bahar-sut-uygulamasi.jpg" alt="Süt çözeltisini kök çevresine verme" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Süt çözeltisi (4–5 L suya 1 L süt): bitki başına 200 ml, kök çevresine, 3 kez.</figcaption></figure>
     <div class="note info"><b>Kent bostanı ilkesi:</b> Kimyasal mücadeleye başvurmadan önce mekanik ve biyolojik yöntemler denenmelidir. Ürün doğrudan tüketiciye gittiği için uygulanan her girdi kayıt altına alınmalıdır.</div>
     <p style="margin-top:12px"><button class="reset" id="toIlac" style="border-color:var(--green);color:var(--green-d);font-weight:600">Evsel doğal ilaç tarifleri →</button></p>
   </div>
@@ -895,6 +908,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
         </tbody>
       </table>
     </div>
+    <figure class="ph w"><img src="img-bahar-sari-tuzak.jpg" alt="Domateste sarı yapışkan tuzak" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Sarı yapışkan tuzak kazığa asılır; yaprak biti ve beyaz sinek üzerine yapışır. Bitki tepesinin hizasında tutun.</figcaption></figure><figure class="ph w"><img src="img-bahar-feromon-tuzagi.jpg" alt="Domateste feromon tuzağı" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Feromon tuzağı domates sırasında kazığa asılır; yakalanan güveler haftada bir sayılır.</figcaption></figure><figure class="ph w"><img src="img-bahar-bira-tuzagi.jpg" alt="Bira tuzağı" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Bira tuzağı: kabın kenarı toprak seviyesinde; salyangozlar kaba düşer.</figcaption></figure><figure class="ph w"><img src="img-bahar-kus-filesi.jpg" alt="Kuş filesi altında ayçiçeği" loading="lazy" decoding="async" width="1000" height="655"><figcaption>Kuş filesi: tabla olgunlaşırken ayçiçeğinin üzerine kafes ve file geçirilir.</figcaption></figure>
     <p><b>Bira tuzağı yapımı:</b> küçük kabı kenarı toprak seviyesinde olacak şekilde gömün, 2 parmak bira doldurun.</p>
     <p><b>Kural:</b> haftada bir sayın; yakalama artınca galerili yaprakları toplayın ve Bt uygulayın. Parsel kenarına kekik, nane, kişniş gibi çiçekli bitkiler dikin — faydalı böcekleri çeker.</p>
   </div>
@@ -1014,7 +1028,7 @@ mark{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;padding:0 
     </div>
     <div class="note info"><b>Bu bir uygulama dosyası (apk) değil.</b> Ana ekrana eklediğinde kurulan şey bir web sayfasıdır; telefonun tarayıcı korumasının içinde çalışır. Rehberine, mesajlarına, fotoğraflarına veya diğer uygulamalarına erişemez.</div>
     <div class="note tip"><b>Saha günlüğü şifreli değildir.</b> Telefonun kilidini açan biri kayıtları görebilir. Kişisel veri veya başkasının bilgisini buraya yazma.</div>
-    <p class="lead" style="font-size:12.5px">Kayıtlar tarayıcı verisi olarak saklanır; tarayıcı geçmişini/site verilerini temizlersen silinir. Önemli kayıtları zaman zaman dışa aktar.</p>
+    <p class="lead" style="font-size:13px">Kayıtlar tarayıcı verisi olarak saklanır; tarayıcı geçmişini/site verilerini temizlersen silinir. Önemli kayıtları zaman zaman dışa aktar.</p>
   </div>
 
   <div class="card" id="kurulum">
@@ -1549,7 +1563,7 @@ var TTS = (function(){
       sm.textContent = e.t;
       var bd = document.createElement('div');
       bd.className = 'body';
-      bd.innerHTML = e.h + '<p class="lead" style="font-size:12px;margin-top:10px">' +
+      bd.innerHTML = e.h + '<p class="lead" style="font-size:13px;margin-top:10px">' +
         (e.s ? 'Eğitim sunumu · slayt ' + e.s : 'Doğal mücadele rehberi') + '</p>';
       d.appendChild(sm); d.appendChild(bd);
       card.appendChild(d);
@@ -1602,8 +1616,33 @@ var TTS = (function(){
     return d;
   }
 
+
+  var SYN = [
+    [/cicek ac|cicege kalk|cicek tut|kocan|bolt/, 'cicege kalkma'],
+    [/beyaz toz|beyaz leke|un gibi|unlu|kulleme/, 'kulleme karbonat sut mildiyo'],
+    [/sinek|karinca|yapiskan|tatli|\bbit\b/, 'yaprak biti'],
+    [/sabun/, 'arap sabun cozelti'],
+    [/sulayay|sulama|ne kadar su|kac gun ara.*sul|susuz|kurudu/, 'sulama'],
+    [/hasat|ne zaman topla|olgunla|kopar|toplanir/, 'hasat olgun'],
+    [/alti karar|alt kismi karar|ucu karar|cicek ucu|curuk/, 'cicek ucu curuklugu sut'],
+    [/cicek.*(dus|dokul)|meyve tutm|meyve baglam/, 'tozlasma'],
+    [/salyangoz|sucuk|yumusakca/, 'salyangoz bira tuzagi'],
+    [/orumcek|\bakar\b/, 'orumcek'],
+    [/kazik|bagla|destek|dayan/, 'destek budama'],
+    [/sold|solgun|bunald|cok sicak|kavrul/, 'golge sulama sicak'],
+    [/\bkus|karga|serce/, 'kus filesi'],
+    [/ilac atma|kimyasal|zehir|dogal/, 'dogal mucadele'],
+    [/don olac|dondu|donar|ayaz|kirag/, 'don'],
+    [/dikeyim|dikilir|dikim|ne zaman ek/, 'dikim 15 mayis']
+  ];
+  function expand(q){
+    var f = foldx(q), extra = '';
+    SYN.forEach(function(r){ if (r[0].test(f)) extra += ' ' + r[1]; });
+    return q + extra;
+  }
   function ask(q){
     res.innerHTML = '';
+    q = expand(q);
     var t = toks(q);
     if (!t.length){
       res.innerHTML = '<p class="lead" style="margin-top:12px">Bir soru yaz — örneğin “domates ne zaman dikilir”.</p>';
@@ -1916,7 +1955,7 @@ var SPECS = [
       m = '<div class="note info"><b>Bu tarih tüm türler için güvenli görünüyor.</b> ' +
           'Geç don geçmiş, hasat ilk dondan önce tamamlanıyor.</div>';
     }
-    m += '<p class="lead" style="font-size:12.5px;margin-top:10px">Marul serindir; domates, biber, salatalık ve kabak için güvenli tarih 15 Mayıs ve sonrasıdır. ' +
+    m += '<p class="lead" style="font-size:13px;margin-top:10px">Marul serindir; domates, biber, salatalık ve kabak için güvenli tarih 15 Mayıs ve sonrasıdır. ' +
          'Mısır ve ayçiçeği doğrudan ekilir (tohum çimlenme süresi tutma süresine dahildir).</p>';
     noteEl.innerHTML = m;
   }
