@@ -1617,7 +1617,17 @@ var TTS = (function(){
   }
 
 
+  var RUDE = /\b(siktir\w*|sik|sikik\w*|amk|aq|amina\w*|orospu\w*|pic|pezevenk\w*|yarrak\w*|got\w*|bok|ibne\w*|salak|aptal|gerizekali\w*|mal|dangalak|gavat|serefsiz\w*)\b/;
+  var CHAT = /^(naber|merhaba|selam|nasilsin|nbr|slm|test|deneme|a+)$/;
+  function offTopic(q){
+    var f = foldx(q).trim();
+    if (!f) return false;
+    if (RUDE.test(f) && f.split(/\s+/).length <= 4) return 'Bu soru rehberin konusu dışında kaldı. Burada bostanla ilgili sorulara cevap veriyorum; sorunu bitki, zararlı, dikim ya da bakım üzerinden yazarsan bulurum.';
+    if (CHAT.test(f)) return 'Merhaba! Bostanla ilgili bir soru yazabilirsin; örneğin “domates ne zaman dikilir” ya da “yaprak bitine ne sıkılır”.';
+    return false;
+  }
   var SYN = [
+    [/\bkuf|kuflen|kufl|ruteb|curum|curuy/, 'mantar mildiyo cokerten tarcin havalandirma'],
     [/cicek ac|cicege kalk|cicek tut|kocan|bolt/, 'cicege kalkma'],
     [/beyaz toz|beyaz leke|un gibi|unlu|kulleme/, 'kulleme karbonat sut mildiyo'],
     [/sinek|karinca|yapiskan|tatli|\bbit\b/, 'yaprak biti'],
@@ -1642,6 +1652,8 @@ var TTS = (function(){
   }
   function ask(q){
     res.innerHTML = '';
+    var ot = offTopic(q);
+    if (ot){ var pp = document.createElement('p'); pp.className = 'lead'; pp.style.marginTop = '12px'; pp.textContent = ot; res.appendChild(pp); return; }
     q = expand(q);
     var t = toks(q);
     if (!t.length){
