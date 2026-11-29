@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bostan Rehberi</title>
+<meta name="description" content="Kent Bostanları — Güz ve Bahar–Yaz yetiştiricilik rehberi">
+<meta name="theme-color" content="#0f2b1b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bostan Rehberi">
+<style>
+:root{--g:#157a38;--gd:#0f5a29;--bar:#0f2b1b;--bar2:#16412a;--bg:#fff;--ink:#15211a;--hint:#fdf3e2;--hint-ink:#7a4a00;--hint-line:#e08a12;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1f16;--ink:#e8efe9;--hint:#2b2210;--hint-ink:#f0c777;--hint-line:#c98a1a}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#top{flex:0 0 auto;background:linear-gradient(140deg,var(--bar),var(--bar2));color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+#top .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:.2px}
+#top .brand img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:cover}
+.seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--gd)}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#hint{flex:0 0 auto;background:var(--hint);color:var(--hint-ink);border-bottom:2px solid var(--hint-line);padding:8px max(12px,env(safe-area-inset-left,0px));font-size:13.5px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#hint[hidden]{display:none}
+#hint button{flex:0 0 auto;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:13px;border-radius:9px;padding:6px 11px;cursor:pointer}
+#fr{flex:1 1 auto;width:100%;border:0;background:var(--bg);min-height:0}
+.bar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:20;background:var(--gd);color:#fff;border-radius:12px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.bar.on{display:flex}
+.bar p{margin:0;flex:1;font-size:14px}
+.bar button{border:0;border-radius:9px;background:#fff;color:var(--gd);font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
+.bar .x{background:transparent;color:#fff;padding:6px 10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div class="brand"><img src="icon-192.png" alt=""><span>Bostan Rehberi</span></div>
+    <div class="seg" role="group" aria-label="Sezon seç">
+      <button type="button" id="bGuz" data-s="guz" aria-pressed="false">Güz</button>
+      <button type="button" id="bBahar" data-s="bahar" aria-pressed="false">Bahar–Yaz</button>
+    </div>
+  </div>
+  <div id="hint" hidden><span id="hintTxt"></span><button type="button" id="hintGo"></button></div>
+  <iframe id="fr" title="Rehber" allow="" referrerpolicy="no-referrer"></iframe>
+</div>
+<div class="bar" id="instBar"><p>Ana ekrana ekle — çevrimdışı çalışır</p><button id="instGo">Ekle</button><button class="x" id="instNo" aria-label="Kapat">✕</button></div>
+<div class="bar" id="updBar"><p>Yeni sürüm hazır</p><button id="updGo">Yenile</button></div>
+
+<script>
+(function(){
+'use strict';
+var NAMES = { guz:'Güz', bahar:'Bahar–Yaz' };
+var K_SEL = 'bostan-sezon', K_AUTO = 'bostan-sezon-auto';
+function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function ss(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+// Tarihe göre sezon: Ocak–Temmuz bahar–yaz, Ağustos–Aralık güz
+function autoSeason(d){ return d.getMonth() >= 7 ? 'guz' : 'bahar'; }
+
+var fr = document.getElementById('fr');
+var hint = document.getElementById('hint'), hintTxt = document.getElementById('hintTxt'), hintGo = document.getElementById('hintGo');
+var TABS = ['simdi','araclar','takvim','fidelik','dikim','bakim','turler','risk','sunum','soru','kayit'];
+
+var auto = autoSeason(new Date());
+var stored = ls(K_SEL), lastAuto = ls(K_AUTO);
+var season, note = '';
+if (stored !== 'guz' && stored !== 'bahar'){ season = auto; }                // ilk açılış: tarihe göre
+else if (lastAuto && lastAuto !== auto){ season = auto; note = 'Sezon değişti: ' + NAMES[auto] + ' sezonuna geçildi.'; } // ay sınırı geçildi
+else { season = stored; }                                                     // kullanıcının seçimi
+ss(K_SEL, season); ss(K_AUTO, auto);
+
+// açılış adresi: #bahar, #guz, #bahar/dikim, #dikim (kısayollar)
+var tab = '';
+(function(){
+  var parts = (location.hash || '').replace('#','').split('/');
+  parts.forEach(function(p){
+    if (p === 'guz' || p === 'bahar') season = p;
+    else if (TABS.indexOf(p) !== -1) tab = p;
+  });
+})();
+
+function load(s, keepTab){
+  season = s;
+  ss(K_SEL, s);
+  document.getElementById('bGuz').setAttribute('aria-pressed', s === 'guz' ? 'true' : 'false');
+  document.getElementById('bBahar').setAttribute('aria-pressed', s === 'bahar' ? 'true' : 'false');
+  fr.src = s + '.html' + (keepTab && tab ? '#' + tab : '');
+  if (history.replaceState) history.replaceState(null, '', '#' + s);
+  updateHint();
+}
+
+function updateHint(){
+  var d = new Date(), m = d.getMonth(), day = d.getDate();
+  var txt = '', go = '', target = '';
+  if (season !== auto){
+    txt = 'Tarihe göre şu an <b>' + NAMES[auto] + '</b> sezonu. ' + NAMES[season] + ' sezonunu görüntülüyorsun.';
+    go = NAMES[auto] + '\'e geç'; target = auto;
+  } else if (season === 'guz' && ((m >= 7 && m <= 9) || (m === 10 && day <= 10))){
+    txt = 'Bahar–yaz sezonunun hasadı sürüyor.'; go = 'Bahar–Yaz\'a bak'; target = 'bahar';
+  } else if (season === 'bahar' && m <= 1){
+    txt = 'Güz sezonunun geç kış hasadı sürüyor.'; go = 'Güz\'e bak'; target = 'guz';
+  }
+  if (note){ txt = note + (txt ? ' ' + txt : ''); }
+  if (!txt){ hint.hidden = true; return; }
+  hintTxt.innerHTML = txt;
+  if (go){ hintGo.textContent = go; hintGo.hidden = false; hintGo.onclick = function(){ note = ''; load(target, false); }; }
+  else { hintGo.hidden = true; }
+  hint.hidden = false;
+}
+
+document.getElementById('bGuz').addEventListener('click', function(){ note = ''; load('guz', false); });
+document.getElementById('bBahar').addEventListener('click', function(){ note = ''; load('bahar', false); });
+
+// arka plandan dönüşte ay sınırı geçildiyse sezonu otomatik değiştir
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden) return;
+  var a = autoSeason(new Date());
+  if (a !== auto){
+    auto = a; ss(K_AUTO, a);
+    note = 'Sezon değişti: ' + NAMES[a] + ' sezonuna geçildi.';
+    load(a, false);
+  }
+});
+
+load(season, true);
+
+// ---- servis işçisi, yükleme ve güncelleme çubukları
+var updBar = document.getElementById('updBar');
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      function watch(w){
+        if (!w) return;
+        w.addEventListener('statechange', function(){
+          if (w.state === 'installed' && navigator.serviceWorker.controller){
+            updBar.classList.add('on');
+            document.getElementById('updGo').onclick = function(){ w.postMessage('SKIP_WAITING'); };
+          }
+        });
+      }
+      if (reg.waiting && navigator.serviceWorker.controller){
+        updBar.classList.add('on');
+        document.getElementById('updGo').onclick = function(){ reg.waiting.postMessage('SKIP_WAITING'); };
+      }
+      reg.addEventListener('updatefound', function(){ watch(reg.installing); });
+    }).catch(function(){});
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (reloaded) return; reloaded = true; window.location.reload();
+    });
+  });
+}
+var dp = null, instBar = document.getElementById('instBar');
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); dp = e;
+  var dis = false;
+  try { dis = localStorage.getItem('kb-inst-no') === '1'; } catch(err){}
+  if (!dis) instBar.classList.add('on');
+});
+document.getElementById('instGo').addEventListener('click', function(){
+  instBar.classList.remove('on');
+  if (dp){ dp.prompt(); dp = null; }
+});
+document.getElementById('instNo').addEventListener('click', function(){
+  instBar.classList.remove('on');
+  try { localStorage.setItem('kb-inst-no','1'); } catch(err){}
+});
+window.addEventListener('appinstalled', function(){ instBar.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
